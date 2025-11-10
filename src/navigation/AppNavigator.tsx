@@ -39,6 +39,8 @@ const MainTabs: React.FC = () => {
           backgroundColor: theme.card,
           borderTopColor: theme.border,
           borderTopWidth: 1,
+          position: 'absolute',
+          bottom: 50, // Encima del anuncio
         },
         headerStyle: {
           backgroundColor: theme.card,

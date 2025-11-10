@@ -128,16 +128,20 @@ const HomeScreen: React.FC = () => {
         ]}
         ListEmptyComponent={renderEmptyState}
         ListHeaderComponent={renderControlButtons}
-        ListFooterComponent={<AdBanner />}
       />
 
-      {/* Floating Action Button */}
+      {/* Floating Action Button - encima del menú */}
       <TouchableOpacity
         style={[styles.fab, { backgroundColor: theme.primary }, theme.shadow]}
         onPress={handleCreateTimer}
       >
         <Ionicons name="add" size={32} color={theme.primary === '#1A1A1A' ? '#FFFFFF' : theme.card} />
       </TouchableOpacity>
+
+      {/* Ad Banner - abajo del todo */}
+      <View style={styles.adBannerContainer}>
+        <AdBanner />
+      </View>
 
       {/* Alarm Modal */}
       <AlarmModal visible={showAlarmModal} timer={alarmTimer} onDismiss={handleDismissAlarm} />
@@ -205,7 +209,7 @@ const styles = StyleSheet.create({
   },
   listContent: {
     paddingTop: spacing.sm,
-    paddingBottom: spacing.xxl,
+    paddingBottom: 150, // Espacio para el anuncio y el menú
   },
   emptyListContent: {
     flexGrow: 1,
@@ -234,13 +238,19 @@ const styles = StyleSheet.create({
   },
   fab: {
     position: 'absolute',
-    bottom: spacing.xl,
+    bottom: 110, // Encima del menú (50px) y del anuncio (50px) + margen
     right: spacing.lg,
     width: 64,
     height: 64,
     borderRadius: 32,
     justifyContent: 'center',
     alignItems: 'center',
+  },
+  adBannerContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
 });
 

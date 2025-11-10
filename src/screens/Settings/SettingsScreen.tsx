@@ -16,7 +16,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { storageService } from '../../services/storage';
 import { soundService } from '../../services/soundPlayer';
 import { vibrationService } from '../../services/vibrationManager';
-import { SoundSelector } from '../../components';
+import { SoundSelector, AdBanner } from '../../components';
 import { activateKeepAwake, deactivateKeepAwake } from 'expo-keep-awake';
 
 const SettingsScreen: React.FC = () => {
@@ -260,6 +260,11 @@ const SettingsScreen: React.FC = () => {
           </View>
         </View>
       </ScrollView>
+
+      {/* Ad Banner - abajo del todo */}
+      <View style={styles.adBannerContainer}>
+        <AdBanner />
+      </View>
     </SafeAreaView>
   );
 };
@@ -278,6 +283,7 @@ const styles = StyleSheet.create({
   },
   content: {
     padding: spacing.lg,
+    paddingBottom: 150, // Espacio para el anuncio y el menú
   },
   section: {
     marginBottom: spacing.xl,
@@ -379,6 +385,12 @@ const styles = StyleSheet.create({
   divider: {
     height: 1,
     marginVertical: spacing.xs,
+  },
+  adBannerContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
 });
 

@@ -209,8 +209,12 @@ const HistoryScreen: React.FC = () => {
         contentContainerStyle={[styles.listContent, history.length === 0 && styles.emptyListContent]}
         ListHeaderComponent={history.length > 0 ? renderStatsCard : null}
         ListEmptyComponent={renderEmptyState}
-        ListFooterComponent={<AdBanner />}
       />
+
+      {/* Ad Banner - abajo del todo */}
+      <View style={styles.adBannerContainer}>
+        <AdBanner />
+      </View>
     </SafeAreaView>
   );
 };
@@ -239,6 +243,7 @@ const styles = StyleSheet.create({
   listContent: {
     padding: spacing.lg,
     paddingTop: 0,
+    paddingBottom: 150, // Espacio para el anuncio y el menú
   },
   emptyListContent: {
     flexGrow: 1,
@@ -328,6 +333,12 @@ const styles = StyleSheet.create({
   emptySubtitle: {
     ...typography.body,
     textAlign: 'center',
+  },
+  adBannerContainer: {
+    position: 'absolute',
+    bottom: 0,
+    left: 0,
+    right: 0,
   },
 });
 
